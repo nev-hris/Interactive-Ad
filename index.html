@@ -7,14 +7,12 @@
       content="width=device-width, initial-scale=1, viewport-fit=cover"
     />
     <title>Glowie World – Find Your Glow Blend</title>
-    <link rel="stylesheet" href="style.css" />
-
     <!-- Favicons (tab icon, home-screen icons) -->
-    <link rel="icon" href="assets/favicon_io/favicon.ico" sizes="48x48" />
-    <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon_io/favicon-32x32.png" />
-    <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon_io/favicon-16x16.png" />
-    <link rel="apple-touch-icon" sizes="180x180" href="assets/favicon_io/apple-touch-icon.png" />
-    <link rel="manifest" href="assets/favicon_io/site.webmanifest" />
+    <link rel="icon" href="/assets/favicon_io/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon_io/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon_io/favicon-16x16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon_io/apple-touch-icon.png" />
+    <link rel="manifest" href="/assets/favicon_io/site.webmanifest" />
     <!-- colour of the phone's browser bar (white, to match the top of the ad) -->
     <meta name="theme-color" content="#ffffff" />
   </head>
@@ -51,7 +49,7 @@
 
         <!-- Small logo header on the quiz + result screens -->
         <header class="top-bar">
-          <img class="top-bar__logo" src="assets/logo.png" alt="Glowie World" />
+          <img class="top-bar__logo" src="/assets/logo.png" alt="Glowie World" />
         </header>
 
         <!-- ===== SCREENS ===== -->
@@ -61,52 +59,20 @@
             <div class="welcome__logo-wrap">
               <img
                 class="welcome__logo"
-                src="assets/logo.png"
+                src="/assets/logo.png"
                 alt="Glowie World – Making healthy choices easier"
               />
-              <!-- Sparkles around the logo -->
-              <span
-                class="sparkle"
-                style="--x: -6%; --y: 8%; --s: 18px; --d: 0s"
-              ></span>
-              <span
-                class="sparkle sparkle--pink"
-                style="--x: 98%; --y: 18%; --s: 22px; --d: 0.4s"
-              ></span>
-              <span
-                class="sparkle sparkle--pink"
-                style="--x: 4%; --y: 62%; --s: 12px; --d: 0.9s"
-              ></span>
-              <span
-                class="sparkle"
-                style="--x: 102%; --y: 66%; --s: 14px; --d: 1.3s"
-              ></span>
-              <span
-                class="sparkle sparkle--pink"
-                style="--x: 50%; --y: -6%; --s: 10px; --d: 0.7s"
-              ></span>
-              <span
-                class="sparkle"
-                style="--x: 86%; --y: 96%; --s: 10px; --d: 1.6s"
-              ></span>
+              <!-- the sparkles around the logo are drawn by PixiJS -->
             </div>
 
-            <!-- The same capsule3d.webp is used twice: one shows the left capsule,
-               one the right capsule, so script.js can move them separately -->
-            <div class="capsules" id="capsules">
-              <img
-                class="capsule capsule--left"
-                id="capsule-left"
-                src="assets/capsule3d.webp"
-                alt="Glowie World coffee capsules"
-              />
-              <img
-                class="capsule capsule--right"
-                id="capsule-right"
-                src="assets/capsule3d.webp"
-                alt=""
-              />
-            </div>
+            <!-- Empty box that saves space for the capsules.
+                 PixiJS draws the two moving capsules on top of it. Tap = spin! -->
+            <div
+              class="capsules"
+              id="capsules"
+              role="img"
+              aria-label="Glowie World coffee capsules"
+            ></div>
 
             <h1 class="welcome__title">Coffee that makes you <em>glow</em></h1>
             <p class="welcome__text">
@@ -127,7 +93,7 @@
             <h2 class="question">
               What's our <em>temperature</em> mood today?
             </h2>
-            <!-- Options are added by script.js -->
+            <!-- Options are added by src/quiz.ts -->
             <div class="options" id="options-drinks"></div>
           </section>
 
@@ -146,7 +112,7 @@
             <div class="brewing__cup">
               <!-- the circle stays still, the coffee inside slowly swirls -->
               <div class="brewing__circle">
-                <img src="assets/coffeeiceimage.jpg" alt="" />
+                <img src="/assets/coffeeiceimage.jpg" alt="" />
               </div>
               <span class="steam steam--1"></span>
               <span class="steam steam--2"></span>
@@ -162,25 +128,18 @@
 
             <!-- result__pod takes the free space: icons | square photo | sparkles -->
             <div class="result__pod">
-              <!-- the icons of your two answers (filled in by script.js) -->
+              <!-- the icons of your two answers (filled in by src/quiz.ts) -->
               <div class="result__icons">
-                <span class="result__icon"><img id="result-icon-temp" src="assets/hotcoffee.svg" alt="" /></span>
-                <span class="result__icon"><img id="result-icon-benefit" src="assets/collagen.svg" alt="" /></span>
+                <span class="result__icon"><img id="result-icon-temp" src="/assets/hotcoffee.svg" alt="" /></span>
+                <span class="result__icon"><img id="result-icon-benefit" src="/assets/collagen.svg" alt="" /></span>
               </div>
 
               <div class="result__frame">
-                <img id="result-img" src="assets/capsulepink.jpg" alt="" />
-                <div class="burst" id="burst"></div>
+                <img id="result-img" src="/assets/capsulepink.jpg" alt="" />
               </div>
 
-              <!-- sparkles, same style as around the logo -->
-              <div class="result__sparkles">
-                <span class="sparkle sparkle--pink" style="--x: 40%; --y: 14%; --s: 22px; --d: 0s"></span>
-                <span class="sparkle" style="--x: 72%; --y: 32%; --s: 12px; --d: 0.5s"></span>
-                <span class="sparkle sparkle--pink" style="--x: 30%; --y: 50%; --s: 14px; --d: 1s"></span>
-                <span class="sparkle" style="--x: 66%; --y: 68%; --s: 18px; --d: 0.3s"></span>
-                <span class="sparkle sparkle--pink" style="--x: 38%; --y: 86%; --s: 10px; --d: 1.4s"></span>
-              </div>
+              <!-- empty box: PixiJS draws sparkles here, like around the logo -->
+              <div class="result__sparkles"></div>
             </div>
 
             <h2 class="result__title" id="result-title">Beetroot Latte</h2>
@@ -208,16 +167,16 @@
         <nav class="bottom-nav">
           <span class="bottom-nav__indicator"></span>
           <button class="nav-btn" id="nav-home" aria-label="Home">
-            <img src="assets/navbarHome.svg" alt="" />
+            <img src="/assets/navbarHome.svg" alt="" />
           </button>
           <button class="nav-btn" aria-label="Favourites">
-            <img src="assets/navbarHeart.svg" alt="" />
+            <img src="/assets/navbarHeart.svg" alt="" />
           </button>
           <button class="nav-btn" aria-label="Cart">
-            <img src="assets/navbarShoppingCart.svg" alt="" />
+            <img src="/assets/navbarShoppingCart.svg" alt="" />
           </button>
           <button class="nav-btn" aria-label="Notifications">
-            <img src="assets/navbarNotificationBell.svg" alt="" />
+            <img src="/assets/navbarNotificationBell.svg" alt="" />
           </button>
         </nav>
 
@@ -226,6 +185,7 @@
       </div>
     </div>
 
-    <script src="script.js"></script>
+    <!-- Vite starts the app from here -->
+    <script type="module" src="/src/main.ts"></script>
   </body>
 </html>
