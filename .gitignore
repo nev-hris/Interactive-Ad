@@ -1,0 +1,10 @@
+# installed packages (npm install recreates them)
+node_modules/
+
+# the built website (GitHub Actions builds it for you)
+dist/
+
+# editor / system files
+.DS_Store
+Thumbs.db
+*.log

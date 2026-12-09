@@ -9,14 +9,14 @@
 /* ---------- Fonts ---------- */
 @font-face {
   font-family: "Gilroy";
-  src: url("assets/Gilroy-Regular.ttf") format("truetype");
+  src: url("/assets/Gilroy-Regular.ttf") format("truetype");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "Gilroy";
-  src: url("assets/Gilroy-BoldItalic.ttf") format("truetype");
+  src: url("/assets/Gilroy-BoldItalic.ttf") format("truetype");
   font-weight: 700;
   font-style: italic;
   font-display: swap;
@@ -101,7 +101,7 @@ em {
   body {
     display: flex;
     flex-direction: column;
-    background: #f1efea url("assets/Texturelabs_Paper_304L.jpg") center / cover
+    background: #f1efea url("/assets/Texturelabs_Paper_304L.jpg") center / cover
       no-repeat;
   }
 
@@ -367,8 +367,8 @@ em {
     transparent 65%
   );
   background-size: 300% 100%;
-  -webkit-mask: url("assets/logo.png") center / contain no-repeat;
-  mask: url("assets/logo.png") center / contain no-repeat;
+  -webkit-mask: url("/assets/logo.png") center / contain no-repeat;
+  mask: url("/assets/logo.png") center / contain no-repeat;
   animation: shine 3.5s 1s ease-in-out infinite;
 }
 .welcome__logo {
@@ -376,54 +376,16 @@ em {
   animation: floatSoft 4s ease-in-out infinite;
 }
 
-.sparkle {
-  position: absolute;
-  left: var(--x);
-  top: var(--y);
-  font-size: var(--s);
-  line-height: 1;
-  color: var(--brown);
-  transform: translate(-50%, -50%);
-  animation: twinkle 2s var(--d) ease-in-out infinite;
-  pointer-events: none;
-}
-.sparkle::before {
-  content: "✦";
-}
-.sparkle--pink {
-  color: var(--pink);
-  text-shadow: 0 0 10px rgba(242, 162, 166, 0.9);
-}
+/* The sparkles around the logo are drawn by PixiJS (src/game/sparkles.ts) */
 
-/* Capsules (moved by script.js) */
+/* Empty box that saves space for the capsules.
+   PixiJS draws the capsules on top of it (src/game/capsules.ts) */
 .capsules {
   position: relative;
   width: min(100%, 50cqh);
   aspect-ratio: 900 / 506; /* size of capsule3d.webp */
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
-  /* shadow goes on the box, so it isn't cut off by the clip-path below */
-  filter: drop-shadow(0 14px 14px rgba(115, 99, 87, 0.28));
-}
-.capsule {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  will-change: transform;
-}
-/* show only one capsule of the picture in each copy */
-.capsule--left {
-  clip-path: inset(0 51% 0 0);
-  transform-origin: 25% 55%;
-  z-index: 2; /* left capsule stays in front when they get close */
-}
-.capsule--right {
-  clip-path: inset(0 0 0 49%);
-  transform-origin: 75% 50%;
-}
-.capsules.is-bouncing {
-  animation: bounce 0.6s var(--ease);
 }
 
 .welcome__title {
@@ -838,24 +800,17 @@ em {
   }
 }
 
-/* Sparkle burst on the result photo */
-.burst {
+/* =========================================================
+   PIXIJS CANVAS
+   One see-through canvas over the whole phone screen.
+   It draws the capsules and sparkles; clicks go "through" it
+   to the buttons underneath (pointer-events: none).
+   ========================================================= */
+.game-canvas {
   position: absolute;
   inset: 0;
+  z-index: 5;
   pointer-events: none;
-}
-.burst span {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  font-size: 18px;
-  line-height: 1;
-  color: var(--white);
-  text-shadow: 0 0 8px rgba(255, 255, 255, 0.9);
-  animation: burst 1.2s var(--ease) both;
-}
-.burst span::before {
-  content: "✦";
 }
 
 /* =========================================================
@@ -1004,20 +959,6 @@ em {
     transform: translateY(-5px);
   }
 }
-@keyframes bounce {
-  0% {
-    transform: scale(1);
-  }
-  35% {
-    transform: scale(1.12, 0.9);
-  }
-  65% {
-    transform: scale(0.95, 1.06);
-  }
-  100% {
-    transform: scale(1);
-  }
-}
 @keyframes swirl {
   from {
     transform: scale(1.5) rotate(0deg);
@@ -1080,17 +1021,6 @@ em {
   to {
     opacity: 1;
     transform: none;
-  }
-}
-@keyframes burst {
-  0% {
-    transform: translate(-50%, -50%) scale(0);
-    opacity: 1;
-  }
-  100% {
-    transform: translate(calc(-50% + var(--x)), calc(-50% + var(--y))) scale(1)
-      rotate(90deg);
-    opacity: 0;
   }
 }
 
