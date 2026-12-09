@@ -31,7 +31,7 @@ npm install
 npm run dev
 ```
 
-Then open the link shown in the terminal (usually http://localhost:5173/GlowieWorld-Interactive-Ad/).
+Then open the link shown in the terminal (usually http://localhost:5173/Interactive-Ad/).
 
 Other commands:
 
