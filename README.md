@@ -2,7 +2,7 @@
 
 A playable mobile ad that matches you with a Glowie World coffee blend based on your mood and your beauty goal.
 
-**▶ Live demo:** https://nev-hris.github.io/GlowieWorld-Interactive-Ad/
+**▶ Live demo:** https://nev-hris.github.io/Interactive-Ad/
 
 ![Glowie World interactive ad preview](docs/glowiead.webp)
 
